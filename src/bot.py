@@ -166,7 +166,11 @@ def check_new_jobs(company_name, config):
         if job is None:
             continue
 
-        if data_today in job["data_vaga"] and job["id_job"] not in jobs_view:
+        if (
+            job["tipo"] == "Home Office"
+            and data_today in job["data_vaga"]
+            and job["id_job"] not in jobs_view
+        ):
             message = (
                 f"<b>[{company_name.upper()}]</b> Nova vaga encontrada:\n\n<b>{job['title']}</b>\n\n"
                 f"Data: {job['data_vaga']}\n\n"
